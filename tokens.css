@@ -1,0 +1,163 @@
+/* Direction D · Studio tokens. Custom properties only.
+ * Layer 1 primitives (--p-*, raw, never read by components), layer 2 semantic roles (the API),
+ * layer 3 component tokens (only where a component varies by size or state).
+ * Colours use light-dark() once; [data-theme] only picks color-scheme. Shadows use light-dark() on their colours. */
+@layer tokens, base, components, utilities, pages;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* 1. Primitives. Warm neutrals (light n-*, dark n-d*), orange, status, avatar hues. */
+    --p-n-0: oklch(100% 0 0);
+    --p-n-50: oklch(96.2% 0.002 68);
+    --p-n-100: oklch(93.2% 0.003 68);
+    --p-n-150: oklch(92.2% 0 0);
+    --p-n-200: oklch(88.8% 0.009 68);
+    --p-n-400: oklch(62% 0.005 56);
+    --p-n-500: oklch(52% 0.007 43);
+    --p-n-600: oklch(48% 0.005 56);
+    --p-n-800: oklch(26.9% 0 0);
+    --p-n-900: oklch(16.8% 0 0);
+    --p-n-d0: oklch(14.7% 0.004 49);
+    --p-n-d100: oklch(23.7% 0.004 49);
+    --p-n-d150: oklch(27.1% 0.006 56);
+    --p-n-d200: oklch(29.2% 0.006 56);
+    --p-n-d300: oklch(33% 0.006 56);
+    --p-n-d400: oklch(55% 0.008 56);
+    --p-n-d650: oklch(66% 0.009 63);
+    --p-n-d700: oklch(70.9% 0.01 63);
+    --p-n-d800: oklch(86% 0.003 80);
+    --p-n-d900: oklch(97% 0.001 106);
+    --p-o-500: oklch(62.4% 0.206 38);
+    --p-o-600: oklch(54% 0.2 38);
+    --p-o-d500: oklch(65.5% 0.205 40);
+    --p-o-d300: oklch(70% 0.19 40);
+    --p-g-600: oklch(48% 0.13 150);
+    --p-g-d: oklch(74% 0.13 150);
+    --p-a-600: oklch(50% 0.12 75);
+    --p-a-d: oklch(78% 0.12 75);
+    --p-r-600: oklch(52% 0.18 25);
+    --p-r-d: oklch(72% 0.15 25);
+    --p-hue-1: 40;
+    --p-hue-2: 230;
+    --p-hue-3: 150;
+    --p-hue-4: 90;
+    --p-hue-5: 330;
+    --p-hue-6: 200;
+
+    /* 2. Semantic roles. */
+    --surface-ground: light-dark(var(--p-n-0), var(--p-n-d0));
+    --surface-1: light-dark(var(--p-n-50), var(--p-n-d100));
+    --surface-2: light-dark(var(--p-n-100), var(--p-n-d200));
+    --surface-3: light-dark(var(--p-n-200), var(--p-n-d300));
+    --surface-inverse: light-dark(var(--p-n-900), var(--p-n-d900));
+    --surface-inverse-hover: light-dark(var(--p-n-800), var(--p-n-d800));
+    --text-1: light-dark(var(--p-n-900), var(--p-n-d900));
+    --text-2: light-dark(var(--p-n-800), var(--p-n-d800));
+    --text-muted: light-dark(var(--p-n-600), var(--p-n-d700));
+    --text-faint: light-dark(var(--p-n-500), var(--p-n-d650));
+    --text-on-inverse: light-dark(var(--p-n-0), var(--p-n-d0));
+    --text-accent: light-dark(var(--p-o-600), var(--p-o-d300));
+    --border-1: light-dark(var(--p-n-150), var(--p-n-d150));
+    --border-2: light-dark(var(--p-n-200), var(--p-n-d300));
+    --border-strong: light-dark(var(--p-n-400), var(--p-n-d400));
+    --accent: light-dark(var(--p-o-500), var(--p-o-d500));
+    --accent-mark: light-dark(color-mix(in oklch, var(--p-o-500) 18%, transparent), color-mix(in oklch, var(--p-o-d500) 28%, transparent));
+    --focus: var(--accent);
+    --success: light-dark(var(--p-g-600), var(--p-g-d));
+    --warning: light-dark(var(--p-a-600), var(--p-a-d));
+    --danger: light-dark(var(--p-r-600), var(--p-r-d));
+    --avatar-1: light-dark(oklch(85% 0.08 var(--p-hue-1)), oklch(78% 0.09 var(--p-hue-1)));
+    --avatar-2: light-dark(oklch(85% 0.08 var(--p-hue-2)), oklch(78% 0.09 var(--p-hue-2)));
+    --avatar-3: light-dark(oklch(85% 0.08 var(--p-hue-3)), oklch(78% 0.09 var(--p-hue-3)));
+    --avatar-4: light-dark(oklch(85% 0.08 var(--p-hue-4)), oklch(78% 0.09 var(--p-hue-4)));
+    --avatar-5: light-dark(oklch(85% 0.08 var(--p-hue-5)), oklch(78% 0.09 var(--p-hue-5)));
+    --avatar-6: light-dark(oklch(85% 0.08 var(--p-hue-6)), oklch(78% 0.09 var(--p-hue-6)));
+    --on-avatar: light-dark(oklch(22% 0.01 60), oklch(14.7% 0.004 49));
+
+    /* Type */
+    --font-display: "Source Serif 4", Georgia, serif;
+    --font-body: "Inter Tight", Inter, system-ui, sans-serif;
+    --fw-ui: 520;
+    --fw-strong: 560;
+    --fw-head: 510;
+    --fw-badge: 600;
+    --fs-12: 12px;
+    --fs-13: 13px;
+    --fs-15: 15px;
+    --fs-17: 17px;
+    --fs-22: 22px;
+    --fs-h1: clamp(30px, 6vw, 46px);
+    --fs-h2: clamp(24px, 4vw, 32px);
+    --lh-head: 1.15;
+    --lh-status: 1.27;
+    --lh-body: 1.45;
+    --track-head: -0.02em;
+    --track-caps: 0.02em;
+
+    /* Space (number = multiple of 4), radius, shadow */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --radius-pill: 999px;
+    --radius-window: 28px;
+    --radius-card: 8px;
+    --radius-sm: 6px;
+    --shadow-raise: 0 4px 4px light-dark(oklch(0% 0 0 / 0.04), transparent), 0 0 1px light-dark(oklch(0% 0 0 / 0.5), transparent);
+    --shadow-dialog: 0 var(--space-4) var(--space-10) light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.6));
+
+    /* Motion */
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+    --dur-enter: 800ms;
+    --dur-loop: 1400ms;
+    --stagger-0: 0ms;
+    --stagger-1: 120ms;
+    --stagger-2: 160ms;
+    --stagger-3: 260ms;
+    --stagger-4: 360ms;
+    --rise: 20px;
+    --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-press: ease;
+    --press-scale: 0.97;
+    --disabled-opacity: 0.45;
+
+    /* 3. Component tokens (sizes that vary, plus shared states) */
+    --btn-h: 42px;
+    --btn-h-sm: 36px;
+    --btn-px: var(--space-5);
+    --pill-h: 39px;
+    --field-h: 48px;
+    --bar-h: 4px;
+    --toggle-w: 36px;
+    --toggle-h: 20px;
+    --toggle-off: var(--border-strong);
+    --toggle-on: var(--surface-inverse);
+    --avatar-sm: 28px;
+    --icon: 18px;
+    --focus-w: 2px;
+    --focus-offset: 2px;
+    --row-h-dense: 56px;
+    --field-h-sticky: 52px;
+    --tabs-h-dense: 40px;
+    --thumb: 44px;
+    --page-w: 1250px;
+    --search-w: 720px;
+    --dialog-w: 520px;
+    --popup-w: 380px;
+    --popup-max-h: 600px;
+  }
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+}
