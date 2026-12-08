@@ -22,7 +22,7 @@
   .sec-head .lead, .hero .lead { text-wrap: balance; }
   h3 { font-size: var(--fs-22); line-height: var(--lh-status); }
   .reveal { transition: opacity var(--dur-slow) var(--ease-out), translate var(--dur-slow) var(--ease-out); }
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .reveal:not(.in) { opacity: 0; translate: 0 var(--rise); } }
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) { .reveal:not(.in) { opacity: 0; translate: 0 var(--rise); } }
   [id] { scroll-margin-top: var(--space-6); }
 
   /* hero */

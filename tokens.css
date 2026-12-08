@@ -77,8 +77,8 @@
     --on-avatar: light-dark(oklch(22% 0.01 60), oklch(14.7% 0.004 49));
 
     /* Type */
-    --font-display: "Source Serif 4", Georgia, serif;
-    --font-body: "Inter Tight", Inter, system-ui, sans-serif;
+    --font-display: "Source Serif 4", "Source Serif 4 Variable", Georgia, serif;
+    --font-body: "Inter Tight", "Inter Tight Variable", Inter, system-ui, sans-serif;
     --fw-ui: 520;
     --fw-strong: 560;
     --fw-head: 510;

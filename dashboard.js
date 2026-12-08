@@ -63,8 +63,9 @@
   let chord = 0;
   addEventListener('keydown', e => {
     const k = e.key;
-    if (e.repeat || e.defaultPrevented) return;
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && k.toLowerCase() === 'z') { if (!typing(e.target) && undo()) e.preventDefault(); return; }
+    const nav = /^(Arrow(Up|Down)|[jk]|Home|End)$/.test(k); // held navigation keys repeat; actions fire once
+    if ((e.repeat && !nav) || e.defaultPrevented) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && k.toLowerCase() === 'z') { if (!typing(e.target) && !document.querySelector('dialog[open]') && undo()) e.preventDefault(); return; }
     if (e.ctrlKey || e.altKey || e.metaKey || typing(e.target) || document.querySelector('dialog[open]')) return;
     if (document.body.dataset.keys !== 'app') { if (k === 'u') undo(); return; }
     if (chord && e.timeStamp - chord < 1200) { chord = 0; if (GO[k]) go(GO[k]); return; }
