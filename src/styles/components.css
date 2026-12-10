@@ -28,7 +28,7 @@
   .btn:hover { background: var(--btn-bg-hover); }
   .btn:active { scale: var(--press-scale); }
   .btn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; scale: 1; background: var(--btn-bg); }
-  .btn-primary { --btn-bg: var(--surface-inverse); --btn-bg-hover: var(--surface-inverse-hover); --btn-fg: var(--text-on-inverse); font-weight: var(--fw-strong); box-shadow: var(--shadow-raise); }
+  .btn-primary { --btn-bg: var(--button-accent); --btn-bg-hover: light-dark(var(--p-c-600), var(--p-c-d300)); --btn-fg: var(--button-accent-text); font-weight: var(--fw-strong); box-shadow: var(--shadow-raise); }
   .btn-primary:hover { translate: 0 -1px; box-shadow: 0 6px 16px -8px oklch(from var(--accent) l c h / 0.55); }
   .btn-ghost { --btn-bg: var(--surface-1); --btn-bg-hover: var(--surface-2); }
   .btn-line { --btn-bg-hover: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-2); }

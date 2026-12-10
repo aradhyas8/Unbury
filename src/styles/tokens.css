@@ -27,12 +27,12 @@
     --p-n-d700: oklch(74% 0.014 75);
     --p-n-d800: oklch(88% 0.008 80);
     --p-n-d900: oklch(97% 0.004 85);
-    --p-c-500: oklch(53% 0.165 45);
-    --p-c-600: oklch(45% 0.15 42);
-    --p-c-50: oklch(96% 0.025 70);
-    --p-c-d500: oklch(72% 0.15 52);
-    --p-c-d300: oklch(80% 0.12 62);
-    --p-c-d50: oklch(26% 0.05 50);
+    --p-c-500: #5b4bac;
+    --p-c-600: #493b92;
+    --p-c-50: #f2f0fa;
+    --p-c-d500: #bfb1f4;
+    --p-c-d300: #d1c8f8;
+    --p-c-d50: #30294c;
     --p-sand: oklch(93% 0.05 85);
     --p-shade: oklch(30% 0.04 55);
     --p-g-600: oklch(48% 0.13 150);
@@ -67,6 +67,8 @@
     --border-2: light-dark(oklch(from var(--p-ink) l c h / 0.16), oklch(100% 0 0 / 0.14));
     --border-strong: light-dark(oklch(from var(--p-ink) l c h / 0.32), oklch(100% 0 0 / 0.3));
     --accent: light-dark(var(--p-c-500), var(--p-c-d500));
+    --button-accent: light-dark(var(--p-c-500), var(--p-c-d500));
+    --button-accent-text: light-dark(#fff, #211b3b);
     --glow-1: light-dark(oklch(from var(--p-c-500) l c h / 0.12), oklch(from var(--p-c-d500) l c h / 0.16));
     --glow-2: light-dark(oklch(from var(--p-sand) l c h / 0.7), oklch(from var(--p-c-d500) l c h / 0.07));
     --grid-line: light-dark(oklch(from var(--p-ink) l c h / 0.04), oklch(100% 0 0 / 0.045));
