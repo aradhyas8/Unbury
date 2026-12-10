@@ -1,0 +1,64 @@
+---
+// Site shell: head, icon sprite, header, <main>, footer. Pages fill <main> and may add scripts after it (slot "end").
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/components.css';
+import geistSans from '../fonts/geist-sans-latin-wght.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="preload" href={geistSans} as="font" type="font/woff2" crossorigin>
+<!-- Theme applies before first paint, so this stays a blocking script in <head>. -->
+<script is:inline src={`${base}dashboard.js`}></script>
+</head>
+<body>
+<a class="skip btn btn-primary btn-sm" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</defs></svg>
+
+<Header />
+
+<div class="shell">
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <Footer />
+</div>
+
+<script is:inline>
+(() => { // suppress transitions for the frame of a theme switch
+  const root = document.documentElement;
+  const flash = () => { root.classList.add('no-tx'); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-tx'))); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-theme-set]')) flash(); }, true);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', flash);
+})();
+// Browser name on the install buttons.
+const ua = navigator.userAgent, ok = !!navigator.brave || /Chrome\//.test(ua), br = navigator.brave ? 'Brave' : /Edg\//.test(ua) ? 'Edge' : 'Chrome';
+document.querySelectorAll('.unsupported').forEach(p => p.hidden = ok);
+document.querySelectorAll('[data-cta]').forEach(a => a.textContent = 'Add to ' + br);
+
+// Header: hairline once the page scrolls under it. Mobile menu closes after a pick.
+const head = document.getElementById('head'), menu = head.querySelector('.menu');
+const stuck = () => head.classList.toggle('is-stuck', head.getBoundingClientRect().top <= 0 && scrollY > 0);
+addEventListener('scroll', stuck, { passive: true }); stuck();
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+</script>
+<slot name="end" />
+</body>
+</html>

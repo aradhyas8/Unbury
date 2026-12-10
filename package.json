@@ -1,0 +1,13 @@
+{
+  "name": "unbury-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/astro/bin/astro.mjs dev",
+    "build": "node node_modules/astro/bin/astro.mjs build",
+    "preview": "node node_modules/astro/bin/astro.mjs preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

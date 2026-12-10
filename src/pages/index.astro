@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import ProductStage from '../components/home/ProductStage.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Features from '../components/home/Features.astro';
+import Privacy from '../components/home/Privacy.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Faq from '../components/home/Faq.astro';
+import CtaBand from '../components/home/CtaBand.astro';
+import '../styles/home.css';
+---
+<Base title="Unbury · Your X bookmarks, found again" description="Unbury syncs your X bookmarks into a fast, searchable library that stays in your browser.">
+  <Hero />
+  <ProductStage />
+  <HowItWorks />
+  <Features />
+  <Privacy />
+  <Pricing />
+  <Faq />
+  <CtaBand />
+
+  <script is:inline slot="end">
+// Billing toggle.
+const BILL = { month: ['$4', 'per month', 'Billed monthly.'], year: ['$36', 'per year', 'That is $3 a month. Billed yearly.'] };
+document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const [a, p, n] = BILL[b.dataset.bill];
+  document.getElementById('amt').textContent = a; document.getElementById('per').textContent = p; document.getElementById('bill-note').textContent = n;
+}));
+
+// Toasts on the Triage and Rediscover samples.
+document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', () => unbury.toast(b.dataset.toast, { undo() { unbury.toast('Undone'); } })));
+
+// The sync bar loops only while its step is on screen (CSS keeps it still with reduced motion).
+const bars = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)));
+document.querySelectorAll('.step').forEach(s => bars.observe(s));
+
+// Search sample: invented bookmarks.
+const DATA = [
+  ['Mira Okafor', 'Article', '3 Dec', 'The Postgres index I wish I had known about three years ago, and the query plan that proves it.'],
+  ['Jonas Weber', 'Link', '3 Dec', 'tiny-queue: a 200-line job queue on top of Postgres. Retries, delays, no daemon.'],
+  ['Priya Raman', 'Image', '30 Nov', 'EXPLAIN ANALYZE output for the slow Postgres query, annotated. The sort spilled to disk.'],
+  ['Dae-ho Park', 'Thread', '22 Nov', 'A short history of Postgres extensions, and why half the new database startups are really one. 1/'],
+  ['Hannah Berg', 'Article', '22 Nov', 'Rule of thumb: if Postgres can do it, do not add a queue, a cache and a search cluster yet.'],
+  ['Omar Haddad', 'Video', '14 Nov', 'Ten minutes on designing a color palette that still works in dark mode.'],
+  ['Tess Lindqvist', 'Thread', '9 Nov', 'What I learned shipping a browser extension to three stores in one week. 1/'],
+  ['Kenji Aoki', 'Link', '2 Nov', 'A small guide to making keyboard focus visible on every control, with examples.']
+];
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const hl = (t, q) => { if (!q) return esc(t); const i = t.toLowerCase().indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + hl(t.slice(i + q.length), q); };
+const handle = n => '@' + n.toLowerCase().replace(/[^a-z]+/g, '_');
+const list = document.getElementById('demo-rows'), count = document.getElementById('demo-n'), q = document.getElementById('q');
+let t;
+function render() {
+  const s = q.value.trim().toLowerCase();
+  const hits = DATA.map((d, i) => [d, i]).filter(([d]) => !s || (d[0] + ' ' + handle(d[0]) + ' ' + d[3]).toLowerCase().includes(s));
+  list.innerHTML = hits.length ? hits.map(([[n, type, date, text], i]) => `<li class="row"><span class="avatar" data-h="${i % 6 + 1}" aria-hidden="true">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><div class="row-main"><p class="row-who"><b>${hl(n, s)}</b><span>${handle(n)}</span></p><p class="row-text">${hl(text, s)}</p></div><div class="row-meta"><time>${date}</time><span class="type">${type}</span></div></li>`).join('')
+    : `<li class="empty"><p class="card-title">No matches for “${esc(q.value.trim())}”</p><p class="mute">Try another word, or an author name.</p></li>`;
+  clearTimeout(t); t = setTimeout(() => count.textContent = `${hits.length} of ${DATA.length} sample bookmarks match`, 500);
+}
+q.addEventListener('input', render); render();
+  </script>
+</Base>

@@ -1,0 +1,23 @@
+/* Bundled fonts (no remote fonts). Family names match the stacks in tokens.css. All SIL OFL, see fonts/OFL.txt. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist-sans-latin-wght.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geist-mono-latin-wght.woff2) format('woff2-variations');
+}
+/* Instrument Serif is only used for the italic accent phrases, so only the italic is bundled. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/instrument-serif-italic.ttf) format('truetype');
+}

@@ -34,24 +34,28 @@
   }
 
   // ---- toast: one persistent live region, built once
-  let box, msgEl, undoBtn, undoFn, timer, raf;
+  let box, msgEl, undoBtn, undoFn, timer, fade, raf;
   const arm = ms => { clearTimeout(timer); timer = setTimeout(hide, ms); };
-  const hide = () => { clearTimeout(timer); box.hidden = true; undoFn = null; };
+  const hide = () => {
+    clearTimeout(timer); undoFn = null; if (box.hidden || box.classList.contains('out')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = true; return; }
+    box.classList.add('out'); fade = setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 120); // = --dur-fast
+  };
   const free = () => requestAnimationFrame(() => box.matches(':hover, :focus-within') || arm(2000));
   function build() {
     const region = document.createElement('div'); region.className = 'toast-region'; region.setAttribute('role', 'status');
     region.innerHTML = '<div class="toast" hidden><span></span><button class="link-btn" type="button" hidden>Undo <span class="kbd" aria-hidden="true">u</span></button></div>';
     box = region.firstElementChild; [msgEl, undoBtn] = box.children;
-    undoBtn.onclick = undo;
+    undoBtn.onclick = undo; undoBtn.setAttribute('aria-keyshortcuts', 'u');
     box.addEventListener('pointerenter', () => clearTimeout(timer)); box.addEventListener('focusin', () => clearTimeout(timer));
     box.addEventListener('pointerleave', free); box.addEventListener('focusout', free);
     document.body.append(region);
   }
   function toast(msg, o = {}) {
     if (!box) build();
-    undoFn = typeof o.undo === 'function' ? o.undo : null; undoBtn.hidden = !undoFn; box.hidden = false;
+    undoFn = typeof o.undo === 'function' ? o.undo : null; undoBtn.hidden = !undoFn; clearTimeout(fade); box.classList.remove('out'); box.hidden = false;
     msgEl.textContent = ''; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => msgEl.textContent = msg); // clear then set, so identical text is announced again
-    arm(o.error && undoFn ? 8000 : 4000);
+    arm(undoFn ? 8000 : 4000); // time to Tab or press u to reach Undo (WCAG 2.2.1)
   }
   function undo() { const f = undoFn; if (!f) return false; keepFocus(box, 'main'); hide(); f(); return true; }
 

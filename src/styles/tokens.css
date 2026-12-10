@@ -1,0 +1,175 @@
+/* Studio tokens, cool navy and indigo direction. Custom properties only.
+ * Layer 1 primitives (--p-*, raw, never read by components), layer 2 semantic roles (the API),
+ * layer 3 component tokens (only where a component varies by size or state).
+ * Colours use light-dark() once; [data-theme] only picks color-scheme. Shadows use light-dark() on their colours. */
+@layer tokens, base, components, utilities, pages;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* 1. Primitives. Cool navy-tinted neutrals (light n-*, dark n-d*), indigo-blue accent, status, avatar hues. */
+    --p-ink: oklch(18% 0.03 258);
+    --p-n-0: oklch(100% 0 0);
+    --p-n-25: oklch(98.4% 0.005 258);
+    --p-n-50: oklch(96.4% 0.01 258);
+    --p-n-100: oklch(93% 0.015 258);
+    --p-n-200: oklch(89% 0.018 258);
+    --p-n-500: oklch(52% 0.02 258);
+    --p-n-600: oklch(44% 0.025 258);
+    --p-n-800: oklch(30% 0.028 258);
+    --p-n-d0: oklch(15% 0.02 258);
+    --p-n-d100: oklch(19% 0.022 258);
+    --p-n-d200: oklch(23% 0.024 258);
+    --p-n-d300: oklch(28% 0.024 258);
+    --p-n-d650: oklch(66% 0.02 258);
+    --p-n-d700: oklch(74% 0.018 258);
+    --p-n-d800: oklch(88% 0.01 258);
+    --p-n-d900: oklch(97% 0.005 258);
+    --p-b-500: oklch(54% 0.22 268);
+    --p-b-600: oklch(46% 0.22 268);
+    --p-b-50: oklch(95% 0.03 262);
+    --p-b-d500: oklch(66% 0.18 268);
+    --p-b-d300: oklch(76% 0.13 268);
+    --p-b-d50: oklch(24% 0.06 266);
+    --p-lime: oklch(92% 0.09 128);
+    --p-g-600: oklch(48% 0.13 150);
+    --p-g-d: oklch(74% 0.13 150);
+    --p-a-600: oklch(50% 0.12 75);
+    --p-a-d: oklch(78% 0.12 75);
+    --p-r-600: oklch(52% 0.18 25);
+    --p-r-d: oklch(72% 0.15 25);
+    --p-hue-1: 40;
+    --p-hue-2: 230;
+    --p-hue-3: 150;
+    --p-hue-4: 90;
+    --p-hue-5: 330;
+    --p-hue-6: 200;
+
+    /* 2. Semantic roles. */
+    --surface-ground: light-dark(var(--p-n-25), var(--p-n-d0));
+    --surface-card: light-dark(var(--p-n-0), var(--p-n-d100));
+    --surface-accent: light-dark(var(--p-b-50), var(--p-b-d50));
+    --surface-1: light-dark(var(--p-n-50), var(--p-n-d100));
+    --surface-2: light-dark(var(--p-n-100), var(--p-n-d200));
+    --surface-3: light-dark(var(--p-n-200), var(--p-n-d300));
+    --surface-inverse: light-dark(var(--p-ink), var(--p-n-d900));
+    --surface-inverse-hover: light-dark(var(--p-b-500), var(--p-b-d300));
+    --text-1: light-dark(var(--p-ink), var(--p-n-d900));
+    --text-2: light-dark(var(--p-n-800), var(--p-n-d800));
+    --text-muted: light-dark(var(--p-n-600), var(--p-n-d700));
+    --text-faint: light-dark(var(--p-n-500), var(--p-n-d650));
+    --text-on-inverse: light-dark(var(--p-n-0), var(--p-n-d0));
+    --text-accent: light-dark(var(--p-b-500), var(--p-b-d300));
+    --border-1: light-dark(oklch(from var(--p-ink) l c h / 0.09), oklch(100% 0 0 / 0.08));
+    --border-2: light-dark(oklch(from var(--p-ink) l c h / 0.16), oklch(100% 0 0 / 0.14));
+    --border-strong: light-dark(oklch(from var(--p-ink) l c h / 0.32), oklch(100% 0 0 / 0.3));
+    --accent: light-dark(var(--p-b-500), var(--p-b-d500));
+    --glow-1: light-dark(oklch(from var(--p-b-500) l c h / 0.10), oklch(from var(--p-b-d500) l c h / 0.14));
+    --glow-2: light-dark(oklch(from var(--p-lime) l c h / 0.7), oklch(from var(--p-g-d) l c h / 0.08));
+    --grid-line: light-dark(oklch(from var(--p-ink) l c h / 0.05), oklch(100% 0 0 / 0.05));
+    --accent-mark: light-dark(color-mix(in oklch, var(--p-b-500) 16%, transparent), color-mix(in oklch, var(--p-b-d500) 30%, transparent));
+    --focus: light-dark(var(--p-b-600), var(--p-b-d300));
+    --success: light-dark(var(--p-g-600), var(--p-g-d));
+    --warning: light-dark(var(--p-a-600), var(--p-a-d));
+    --danger: light-dark(var(--p-r-600), var(--p-r-d));
+    --avatar-1: light-dark(oklch(85% 0.08 var(--p-hue-1)), oklch(78% 0.09 var(--p-hue-1)));
+    --avatar-2: light-dark(oklch(85% 0.08 var(--p-hue-2)), oklch(78% 0.09 var(--p-hue-2)));
+    --avatar-3: light-dark(oklch(85% 0.08 var(--p-hue-3)), oklch(78% 0.09 var(--p-hue-3)));
+    --avatar-4: light-dark(oklch(85% 0.08 var(--p-hue-4)), oklch(78% 0.09 var(--p-hue-4)));
+    --avatar-5: light-dark(oklch(85% 0.08 var(--p-hue-5)), oklch(78% 0.09 var(--p-hue-5)));
+    --avatar-6: light-dark(oklch(85% 0.08 var(--p-hue-6)), oklch(78% 0.09 var(--p-hue-6)));
+    --on-avatar: light-dark(oklch(22% 0.01 60), oklch(14.7% 0.004 49));
+
+    /* Type */
+    --font-display: Geist, system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+    --font-body: Geist, system-ui, sans-serif;
+    --fw-ui: 420;
+    --fw-strong: 580;
+    --fw-head: 600;
+    --fw-badge: 600;
+    --type-base: 1rem;
+    --type-ratio: 1.333;
+    --type-base-sm: 1rem;
+    --type-ratio-sm: 1.2;
+    --fs-12: round(calc(var(--type-base) / var(--type-ratio)), 1px);
+    --fs-13: var(--fs-12);
+    --fs-15: var(--type-base);
+    --fs-17: var(--type-base);
+    --fs-22: round(clamp(calc(var(--type-base-sm) * var(--type-ratio-sm)), 3vw, calc(var(--type-base) * var(--type-ratio))), 1px);
+    --fs-h2: round(clamp(calc(var(--type-base-sm) * pow(var(--type-ratio-sm), 3)), 4vw, calc(var(--type-base) * pow(var(--type-ratio), 3))), 1px);
+    --fs-h1: round(clamp(calc(var(--type-base-sm) * pow(var(--type-ratio-sm), 4)), 6vw, calc(var(--type-base) * pow(var(--type-ratio), 4))), 1px);
+    --lh-head: 1.15;
+    --lh-status: 1.27;
+    --lh-body: 1.45;
+    --track-head: -0.035em;
+    --track-caps: 0.18em;
+
+    /* Space (number = multiple of 4), radius, shadow */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --radius-pill: 999px;
+    --radius-window: 20px;
+    --radius-card: 12px;
+    --radius-sm: 6px;
+    --shadow-raise: 0 1px 3px -1px light-dark(rgb(20 30 80 / 0.2), oklch(0% 0 0 / 0.5));
+    --shadow-float: 0 6px 16px -8px light-dark(rgb(20 30 80 / 0.2), oklch(0% 0 0 / 0.6)), 0 0 0 1px var(--border-1);
+    --shadow-dialog: 0 8px 20px -12px light-dark(rgb(20 30 80 / 0.4), oklch(0% 0 0 / 0.7)), 0 var(--space-4) var(--space-10) light-dark(rgb(20 30 80 / 0.08), oklch(0% 0 0 / 0.4));
+
+    /* Motion */
+    --dur-fast: 140ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+    --dur-enter: 800ms;
+    --dur-loop: 1400ms;
+    --stagger-0: 0ms;
+    --stagger-1: 120ms;
+    --stagger-2: 160ms;
+    --stagger-3: 260ms;
+    --stagger-4: 360ms;
+    --rise: 20px;
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-press: ease;
+    --press-scale: 0.97;
+    --disabled-opacity: 0.45;
+
+    /* 3. Component tokens (sizes that vary, plus shared states) */
+    --btn-h: 44px;
+    --btn-h-sm: 36px;
+    --btn-px: var(--space-5);
+    --pill-h: 39px;
+    --field-h: 48px;
+    --bar-h: 4px;
+    --toggle-w: 36px;
+    --toggle-h: 20px;
+    --toggle-off: var(--border-strong);
+    --toggle-on: var(--surface-inverse);
+    --avatar-sm: 28px;
+    --icon: 18px;
+    --focus-w: 2px;
+    --focus-offset: 2px;
+    --row-h-dense: 56px;
+    --field-h-sticky: 52px;
+    --tabs-h-dense: 40px;
+    --thumb: 44px;
+    --page-w: 1200px;
+    --search-w: 720px;
+    --dialog-w: 520px;
+    --popup-w: 380px;
+    --popup-max-h: 600px;
+  }
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+}
