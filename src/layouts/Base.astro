@@ -58,6 +58,15 @@ addEventListener('scroll', stuck, { passive: true }); stuck();
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+
+// Nav marks the last section whose top has passed the upper half of the window.
+const navLinks = [...head.querySelectorAll('.pagenav a')], navSecs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const spy = () => {
+  let cur = -1;
+  navSecs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= innerHeight * 0.45) cur = i; });
+  navLinks.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+};
+addEventListener('scroll', spy, { passive: true }); spy();
 </script>
 <slot name="end" />
 </body>

@@ -22,7 +22,7 @@ import '../styles/home.css';
 
   <script is:inline slot="end">
 // Billing toggle.
-const BILL = { month: ['$4', 'per month', 'Billed monthly.'], year: ['$36', 'per year', 'That is $3 a month. Billed yearly.'] };
+const BILL = { month: ['$4', 'per month', 'Billed monthly.'], year: ['$36', 'per year', '$3 a month, billed yearly.'] };
 document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', x === b));
   const [a, p, n] = BILL[b.dataset.bill];
