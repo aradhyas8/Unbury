@@ -18,7 +18,7 @@ import '../styles/home.css';
 
   <script is:inline slot="end">
 // Billing toggle.
-const BILL = { month: ['$4', 'per month', 'Planned price.'], year: ['$36', 'per year', 'Planned price: $3 a month, billed yearly.'] };
+const BILL = { month: ['$4', 'per month', 'Planned price · $79 lifetime option'], year: ['$36', 'per year', 'Planned price · $79 lifetime option'] };
 const amount = document.getElementById('amt');
 let billFrame = 0;
 document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
