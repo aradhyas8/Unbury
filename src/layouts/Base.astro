@@ -47,11 +47,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-set]')) flash(); }, true);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', flash);
 })();
-// Browser name on the install buttons.
-const ua = navigator.userAgent, ok = !!navigator.brave || /Chrome\//.test(ua), br = navigator.brave ? 'Brave' : /Edg\//.test(ua) ? 'Edge' : 'Chrome';
-document.querySelectorAll('.unsupported').forEach(p => p.hidden = ok);
-document.querySelectorAll('[data-cta]').forEach(a => a.textContent = 'Add to ' + br);
-
 // Header surface gains depth once content has scrolled beneath it. Mobile menu closes after a pick.
 const head = document.getElementById('head'), menu = head.querySelector('.menu');
 const stuck = () => head.classList.toggle('is-stuck', scrollY > 24);
