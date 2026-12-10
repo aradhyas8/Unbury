@@ -1,14 +1,13 @@
 <section class="sec" id="features" aria-labelledby="h-find">
   <div class="feature search-feature">
     <div class="feature-copy">
-      <p class="eyebrow">Search</p>
       <h2 id="h-find">Find anything.</h2>
-      <ul><li>Searches post text, authors and links</li><li>Filters for threads, links, images and video</li><li>Press <span class="kbd">/</span> to search, <span class="kbd">?</span> for shortcuts</li></ul>
+      <p>Search post text, authors and links to find the save you had in mind.</p>
     </div>
     <div class="sample">
       <search class="field search">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="Search bookmarks, authors, links…" value="postgres" autocomplete="off">
+        <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="Try a topic or author…" value="palette" autocomplete="off">
       </search>
       <div class="window"><ul class="rows" id="demo-rows" aria-label="Sample results"></ul></div>
       <p class="mute num" id="demo-n" role="status"></p>
@@ -20,15 +19,16 @@
     <div class="feature-copy">
       <p class="eyebrow">Triage</p>
       <h3 id="h-triage">Go through your saves, one at a time.</h3>
-      <p>Keep it, mark it done, or delete it from Unbury. Deleting never touches X. Press <span class="kbd">u</span> to undo.</p>
+      <p>Keep, finish or remove a saved post. Changes here never touch X.</p>
     </div>
     <div class="sample">
-      <div class="post"><span class="avatar" data-h="5" aria-hidden="true">HB</span><div class="row-main"><p class="row-who"><b>Hannah Berg</b><span>@hannah_berg</span></p><p class="row-text">Rule of thumb: if Postgres can do it, do not add a queue, a cache and a search cluster yet.</p></div></div>
-      <div class="btn-row">
-        <button class="btn btn-ghost" type="button" data-toast="Kept">Keep</button>
-        <button class="btn btn-ghost" type="button" data-toast="Marked Done">Done</button>
-        <button class="btn btn-danger-line" type="button" data-toast="Deleted from Unbury">Delete from Unbury</button>
+      <div class="post" id="triage-post"><span class="avatar" data-h="5" aria-hidden="true">HB</span><div class="row-main"><p class="row-who"><b>Hannah Berg</b><span>@hannah_berg</span></p><p class="row-text">The weeknight tomato sauce I keep returning to: six ingredients, one pan, twenty minutes.</p></div></div>
+      <div class="btn-row" id="triage-actions">
+        <button class="btn btn-ghost" type="button" data-triage="Kept">Keep</button>
+        <button class="btn btn-ghost" type="button" data-triage="Marked done">Done</button>
+        <button class="btn btn-danger-line" type="button" data-triage="Removed from Unbury">Delete from Unbury</button>
       </div>
+      <div class="demo-outcome" id="triage-outcome" hidden><p id="triage-message" role="status"></p><button class="btn btn-ghost btn-sm" type="button" id="triage-reset">Try again</button></div>
     </div>
   </div>
 
@@ -36,13 +36,11 @@
     <div class="feature-copy">
       <p class="eyebrow">Rediscover</p>
       <h3 id="h-redisc">Old saves come back.</h3>
-      <p>A few of your oldest bookmarks, brought back. A short list, never a feed.</p>
+      <p>A short list of older saves worth another look.</p>
     </div>
     <div class="sample">
-      <div class="old"><span class="avatar" data-h="6" aria-hidden="true">OH</span><div class="row-main"><p class="row-text" id="old-1">A reading list for people who want to understand Postgres internals without a degree.</p><time>3 years ago</time></div>
-        <div class="btn-row"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="old-1" data-toast="Kept">Keep</button><button class="btn btn-ghost btn-sm" type="button" aria-describedby="old-1" data-toast="Marked Done">Done</button></div></div>
-      <div class="old"><span class="avatar" data-h="1" aria-hidden="true">TL</span><div class="row-main"><p class="row-text" id="old-2">Notes from the talk: vacuum is not a chore, it is the bill for how you update rows.</p><time>2 years ago</time></div>
-        <div class="btn-row"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="old-2" data-toast="Kept">Keep</button><button class="btn btn-ghost btn-sm" type="button" aria-describedby="old-2" data-toast="Marked Done">Done</button></div></div>
+      <div class="old"><span class="avatar" data-h="6" aria-hidden="true">OH</span><div class="row-main"><p class="row-text">A photo guide to repairing a favorite jacket instead of replacing it.</p><time>Saved 3 years ago</time></div></div>
+      <div class="old"><span class="avatar" data-h="1" aria-hidden="true">TL</span><div class="row-main"><p class="row-text">The quiet coastal towns to visit by train in spring.</p><time>Saved 2 years ago</time></div></div>
     </div>
   </div>
 

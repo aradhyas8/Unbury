@@ -29,35 +29,50 @@ document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click'
   document.getElementById('amt').textContent = a; document.getElementById('per').textContent = p; document.getElementById('bill-note').textContent = n;
 }));
 
-// Toasts on the Triage and Rediscover samples.
-document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', () => unbury.toast(b.dataset.toast, { undo() { unbury.toast('Undone'); } })));
+// A small reversible Triage sample. The real extension advances to the next bookmark.
+const triagePost = document.getElementById('triage-post');
+const triageActions = document.getElementById('triage-actions');
+const triageOutcome = document.getElementById('triage-outcome');
+const triageButtons = [...document.querySelectorAll('[data-triage]')];
+const restoreSample = () => {
+  triagePost.hidden = false;
+  triageActions.hidden = false;
+  triageOutcome.hidden = true;
+};
+document.getElementById('triage-reset').addEventListener('click', restoreSample);
+triageButtons.forEach(button => button.addEventListener('click', () => {
+  triagePost.hidden = true;
+  triageActions.hidden = true;
+  document.getElementById('triage-message').textContent = `${button.dataset.triage}.`;
+  triageOutcome.hidden = false;
+  unbury.toast(button.dataset.triage, { undo() {
+    restoreSample();
+    button.focus();
+    unbury.toast('Restored');
+  } });
+}));
 
-// The sync bar loops only while its step is on screen (CSS keeps it still with reduced motion).
-const bars = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)));
-document.querySelectorAll('.step').forEach(s => bars.observe(s));
-
-// Search sample: invented bookmarks.
+// Search sample: invented bookmarks from several everyday topics.
 const DATA = [
-  ['Mira Okafor', 'Article', '3 Dec', 'The Postgres index I wish I had known about three years ago, and the query plan that proves it.'],
-  ['Jonas Weber', 'Link', '3 Dec', 'tiny-queue: a 200-line job queue on top of Postgres. Retries, delays, no daemon.'],
-  ['Priya Raman', 'Image', '30 Nov', 'EXPLAIN ANALYZE output for the slow Postgres query, annotated. The sort spilled to disk.'],
-  ['Dae-ho Park', 'Thread', '22 Nov', 'A short history of Postgres extensions, and why half the new database startups are really one. 1/'],
-  ['Hannah Berg', 'Article', '22 Nov', 'Rule of thumb: if Postgres can do it, do not add a queue, a cache and a search cluster yet.'],
-  ['Omar Haddad', 'Video', '14 Nov', 'Ten minutes on designing a color palette that still works in dark mode.'],
+  ['Mira Okafor', 'Article', '3 Dec', 'A color palette for readable dashboards in light and dark mode, with contrast notes.'],
+  ['Omar Haddad', 'Video', '2 Dec', 'Ten minutes on building a calm color palette from one photograph.'],
+  ['Priya Raman', 'Image', '30 Nov', 'The weeknight tomato sauce: six ingredients and one pan. Recipe card attached.'],
+  ['Dae-ho Park', 'Thread', '22 Nov', 'A spring train trip along the coast, with quiet stops worth saving. 1/'],
+  ['Hannah Berg', 'Article', '20 Nov', 'The Postgres index I wish I had known about three years ago.'],
+  ['Jonas Weber', 'Link', '14 Nov', 'A checklist for interviewing your first design engineer.', 'studio.example/interview-checklist'],
   ['Tess Lindqvist', 'Thread', '9 Nov', 'What I learned shipping a browser extension to three stores in one week. 1/'],
-  ['Kenji Aoki', 'Link', '2 Nov', 'A small guide to making keyboard focus visible on every control, with examples.']
+  ['Kenji Aoki', 'Link', '2 Nov', 'A guide to making keyboard focus visible on every control.', 'notes.example/focus-guide']
 ];
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const hl = (t, q) => { if (!q) return esc(t); const i = t.toLowerCase().indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + hl(t.slice(i + q.length), q); };
 const handle = n => '@' + n.toLowerCase().replace(/[^a-z]+/g, '_');
 const list = document.getElementById('demo-rows'), count = document.getElementById('demo-n'), q = document.getElementById('q');
-let t;
 function render() {
   const s = q.value.trim().toLowerCase();
-  const hits = DATA.map((d, i) => [d, i]).filter(([d]) => !s || (d[0] + ' ' + handle(d[0]) + ' ' + d[3]).toLowerCase().includes(s));
-  list.innerHTML = hits.length ? hits.map(([[n, type, date, text], i]) => `<li class="row"><span class="avatar" data-h="${i % 6 + 1}" aria-hidden="true">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><div class="row-main"><p class="row-who"><b>${hl(n, s)}</b><span>${handle(n)}</span></p><p class="row-text">${hl(text, s)}</p></div><div class="row-meta"><time>${date}</time><span class="type">${type}</span></div></li>`).join('')
+  const hits = DATA.map((d, i) => [d, i]).filter(([d]) => !s || (d[0] + ' ' + handle(d[0]) + ' ' + d[3] + ' ' + (d[4] || '')).toLowerCase().includes(s));
+  list.innerHTML = hits.length ? hits.map(([[n, type, date, text, source], i]) => `<li class="row"><span class="avatar" data-h="${i % 6 + 1}" aria-hidden="true">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><div class="row-main"><p class="row-who"><b>${hl(n, s)}</b><span>${handle(n)}</span></p><p class="row-text">${hl(text, s)}</p>${source ? `<p class="row-source">${hl(source, s)}</p>` : ''}</div><div class="row-meta"><time>${date}</time><span class="type">${type}</span></div></li>`).join('')
     : `<li class="empty"><p class="card-title">No matches for “${esc(q.value.trim())}”</p><p class="mute">Try another word, or an author name.</p></li>`;
-  clearTimeout(t); t = setTimeout(() => count.textContent = `${hits.length} of ${DATA.length} sample bookmarks match`, 500);
+  count.textContent = `${hits.length} of ${DATA.length} sample bookmarks match`;
 }
 q.addEventListener('input', render); render();
   </script>
