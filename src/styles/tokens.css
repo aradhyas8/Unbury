@@ -1,4 +1,4 @@
-/* Studio tokens, cool navy and indigo direction. Custom properties only.
+/* Studio tokens, warm ink and clay direction. Custom properties only.
  * Layer 1 primitives (--p-*, raw, never read by components), layer 2 semantic roles (the API),
  * layer 3 component tokens (only where a component varies by size or state).
  * Colours use light-dark() once; [data-theme] only picks color-scheme. Shadows use light-dark() on their colours. */
@@ -8,31 +8,33 @@
   :root {
     color-scheme: light dark;
 
-    /* 1. Primitives. Cool navy-tinted neutrals (light n-*, dark n-d*), indigo-blue accent, status, avatar hues. */
-    --p-ink: oklch(18% 0.03 258);
+    /* 1. Primitives. Warm earth-tinted neutrals (light n-*, dark n-d*), clay accent (c-*), status, avatar hues. */
+    --p-ink: oklch(18% 0.02 60);
     --p-n-0: oklch(100% 0 0);
-    --p-n-25: oklch(98.4% 0.005 258);
-    --p-n-50: oklch(96.4% 0.01 258);
-    --p-n-100: oklch(93% 0.015 258);
-    --p-n-200: oklch(89% 0.018 258);
-    --p-n-500: oklch(52% 0.02 258);
-    --p-n-600: oklch(44% 0.025 258);
-    --p-n-800: oklch(30% 0.028 258);
-    --p-n-d0: oklch(15% 0.02 258);
-    --p-n-d100: oklch(19% 0.022 258);
-    --p-n-d200: oklch(23% 0.024 258);
-    --p-n-d300: oklch(28% 0.024 258);
-    --p-n-d650: oklch(66% 0.02 258);
-    --p-n-d700: oklch(74% 0.018 258);
-    --p-n-d800: oklch(88% 0.01 258);
-    --p-n-d900: oklch(97% 0.005 258);
-    --p-b-500: oklch(54% 0.22 268);
-    --p-b-600: oklch(46% 0.22 268);
-    --p-b-50: oklch(95% 0.03 262);
-    --p-b-d500: oklch(66% 0.18 268);
-    --p-b-d300: oklch(76% 0.13 268);
-    --p-b-d50: oklch(24% 0.06 266);
-    --p-lime: oklch(92% 0.09 128);
+    --p-n-25: oklch(98.4% 0.006 85);
+    --p-n-50: oklch(96.4% 0.009 85);
+    --p-n-100: oklch(93% 0.012 82);
+    --p-n-200: oklch(89% 0.014 80);
+    --p-n-500: oklch(52% 0.02 70);
+    --p-n-600: oklch(44% 0.022 65);
+    --p-n-800: oklch(30% 0.024 60);
+    --p-n-d0: oklch(15% 0.012 60);
+    --p-n-d100: oklch(19% 0.014 60);
+    --p-n-d200: oklch(23% 0.016 60);
+    --p-n-d300: oklch(28% 0.016 60);
+    --p-n-d400: oklch(33% 0.016 60);
+    --p-n-d650: oklch(66% 0.016 70);
+    --p-n-d700: oklch(74% 0.014 75);
+    --p-n-d800: oklch(88% 0.008 80);
+    --p-n-d900: oklch(97% 0.004 85);
+    --p-c-500: oklch(53% 0.165 45);
+    --p-c-600: oklch(45% 0.15 42);
+    --p-c-50: oklch(96% 0.025 70);
+    --p-c-d500: oklch(72% 0.15 52);
+    --p-c-d300: oklch(80% 0.12 62);
+    --p-c-d50: oklch(26% 0.05 50);
+    --p-sand: oklch(93% 0.05 85);
+    --p-shade: oklch(30% 0.04 55);
     --p-g-600: oklch(48% 0.13 150);
     --p-g-d: oklch(74% 0.13 150);
     --p-a-600: oklch(50% 0.12 75);
@@ -49,27 +51,27 @@
     /* 2. Semantic roles. */
     --surface-ground: light-dark(var(--p-n-25), var(--p-n-d0));
     --surface-card: light-dark(var(--p-n-0), var(--p-n-d100));
-    --surface-accent: light-dark(var(--p-b-50), var(--p-b-d50));
-    --surface-1: light-dark(var(--p-n-50), var(--p-n-d100));
-    --surface-2: light-dark(var(--p-n-100), var(--p-n-d200));
-    --surface-3: light-dark(var(--p-n-200), var(--p-n-d300));
+    --surface-accent: light-dark(var(--p-c-50), var(--p-c-d50));
+    --surface-1: light-dark(var(--p-n-50), var(--p-n-d200));
+    --surface-2: light-dark(var(--p-n-100), var(--p-n-d300));
+    --surface-3: light-dark(var(--p-n-200), var(--p-n-d400));
     --surface-inverse: light-dark(var(--p-ink), var(--p-n-d900));
-    --surface-inverse-hover: light-dark(var(--p-b-500), var(--p-b-d300));
+    --surface-inverse-hover: light-dark(var(--p-c-500), var(--p-c-d300));
     --text-1: light-dark(var(--p-ink), var(--p-n-d900));
     --text-2: light-dark(var(--p-n-800), var(--p-n-d800));
     --text-muted: light-dark(var(--p-n-600), var(--p-n-d700));
     --text-faint: light-dark(var(--p-n-500), var(--p-n-d650));
     --text-on-inverse: light-dark(var(--p-n-0), var(--p-n-d0));
-    --text-accent: light-dark(var(--p-b-500), var(--p-b-d300));
+    --text-accent: light-dark(var(--p-c-500), var(--p-c-d300));
     --border-1: light-dark(oklch(from var(--p-ink) l c h / 0.09), oklch(100% 0 0 / 0.08));
     --border-2: light-dark(oklch(from var(--p-ink) l c h / 0.16), oklch(100% 0 0 / 0.14));
     --border-strong: light-dark(oklch(from var(--p-ink) l c h / 0.32), oklch(100% 0 0 / 0.3));
-    --accent: light-dark(var(--p-b-500), var(--p-b-d500));
-    --glow-1: light-dark(oklch(from var(--p-b-500) l c h / 0.10), oklch(from var(--p-b-d500) l c h / 0.14));
-    --glow-2: light-dark(oklch(from var(--p-lime) l c h / 0.7), oklch(from var(--p-g-d) l c h / 0.08));
-    --grid-line: light-dark(oklch(from var(--p-ink) l c h / 0.05), oklch(100% 0 0 / 0.05));
-    --accent-mark: light-dark(color-mix(in oklch, var(--p-b-500) 16%, transparent), color-mix(in oklch, var(--p-b-d500) 30%, transparent));
-    --focus: light-dark(var(--p-b-600), var(--p-b-d300));
+    --accent: light-dark(var(--p-c-500), var(--p-c-d500));
+    --glow-1: light-dark(oklch(from var(--p-c-500) l c h / 0.12), oklch(from var(--p-c-d500) l c h / 0.16));
+    --glow-2: light-dark(oklch(from var(--p-sand) l c h / 0.7), oklch(from var(--p-c-d500) l c h / 0.07));
+    --grid-line: light-dark(oklch(from var(--p-ink) l c h / 0.04), oklch(100% 0 0 / 0.045));
+    --accent-mark: light-dark(color-mix(in oklch, var(--p-c-500) 16%, transparent), color-mix(in oklch, var(--p-c-d500) 30%, transparent));
+    --focus: light-dark(var(--p-c-600), var(--p-c-d300));
     --success: light-dark(var(--p-g-600), var(--p-g-d));
     --warning: light-dark(var(--p-a-600), var(--p-a-d));
     --danger: light-dark(var(--p-r-600), var(--p-r-d));
@@ -99,6 +101,7 @@
     --fs-15: var(--type-base);
     --fs-17: var(--type-base);
     --fs-22: round(clamp(calc(var(--type-base-sm) * var(--type-ratio-sm)), 3vw, calc(var(--type-base) * var(--type-ratio))), 1px);
+    --fs-28: 1.75rem;
     --fs-h2: round(clamp(calc(var(--type-base-sm) * pow(var(--type-ratio-sm), 3)), 4vw, calc(var(--type-base) * pow(var(--type-ratio), 3))), 1px);
     --fs-h1: round(clamp(calc(var(--type-base-sm) * pow(var(--type-ratio-sm), 4)), 6vw, calc(var(--type-base) * pow(var(--type-ratio), 4))), 1px);
     --lh-head: 1.15;
@@ -119,26 +122,27 @@
     --space-12: 48px;
     --space-16: 64px;
     --space-20: 80px;
+    --space-24: 96px;
     --radius-pill: 999px;
     --radius-window: 20px;
     --radius-card: 12px;
     --radius-sm: 6px;
-    --shadow-raise: 0 1px 3px -1px light-dark(rgb(20 30 80 / 0.2), oklch(0% 0 0 / 0.5));
-    --shadow-float: 0 6px 16px -8px light-dark(rgb(20 30 80 / 0.2), oklch(0% 0 0 / 0.6)), 0 0 0 1px var(--border-1);
-    --shadow-dialog: 0 8px 20px -12px light-dark(rgb(20 30 80 / 0.4), oklch(0% 0 0 / 0.7)), 0 var(--space-4) var(--space-10) light-dark(rgb(20 30 80 / 0.08), oklch(0% 0 0 / 0.4));
+    --shadow-raise: 0 1px 3px -1px light-dark(oklch(from var(--p-shade) l c h / 0.2), oklch(0% 0 0 / 0.5));
+    --shadow-float: 0 6px 16px -8px light-dark(oklch(from var(--p-shade) l c h / 0.2), oklch(0% 0 0 / 0.6)), 0 0 0 1px var(--border-1);
+    --shadow-dialog: 0 8px 20px -12px light-dark(oklch(from var(--p-shade) l c h / 0.4), oklch(0% 0 0 / 0.7)), 0 var(--space-4) var(--space-10) light-dark(oklch(from var(--p-shade) l c h / 0.08), oklch(0% 0 0 / 0.4));
 
     /* Motion */
     --dur-fast: 140ms;
     --dur-base: 200ms;
     --dur-slow: 320ms;
-    --dur-enter: 800ms;
+    --dur-enter: 450ms;
     --dur-loop: 1400ms;
     --stagger-0: 0ms;
     --stagger-1: 120ms;
     --stagger-2: 160ms;
     --stagger-3: 260ms;
     --stagger-4: 360ms;
-    --rise: 20px;
+    --rise: 12px;
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-press: ease;

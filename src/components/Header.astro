@@ -1,10 +1,12 @@
+---
+import LogoMark from './LogoMark.astro';
+---
 <header class="site-head" id="head">
   <div class="shell top">
-    <a class="brand" href="#top" aria-label="Unbury, top of page"><span class="mark" aria-hidden="true"></span>Unbury</a>
+    <a class="brand" href="#top" aria-label="Unbury, top of page"><LogoMark />Unbury</a>
     <nav class="pagenav" aria-label="Sections">
-      <a href="#how">How it works</a>
       <a href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
+      <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -12,11 +14,11 @@
       <details class="menu">
         <summary class="btn btn-ghost btn-sm">Menu</summary>
         <nav class="menu-list" aria-label="Sections">
-          <a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-          <a class="btn btn-primary btn-sm menu-cta" href="#" data-cta>Add to Chrome</a>
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+          <span class="btn btn-primary btn-sm menu-cta" aria-disabled="true">Coming soon</span>
         </nav>
       </details>
-      <a class="btn btn-primary btn-sm" href="#" data-cta>Add to Chrome</a>
+      <span class="btn btn-primary btn-sm" aria-disabled="true">Coming soon</span>
     </div>
   </div>
 </header>

@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="icon" type="image/svg+xml" href={`${base}brand-mark.svg`}>
 <link rel="preload" href={geistSans} as="font" type="font/woff2" crossorigin>
 <!-- Theme applies before first paint, so this stays a blocking script in <head>. -->
 <script is:inline src={`${base}dashboard.js`}></script>
@@ -46,18 +47,22 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-set]')) flash(); }, true);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', flash);
 })();
-// Browser name on the install buttons.
-const ua = navigator.userAgent, ok = !!navigator.brave || /Chrome\//.test(ua), br = navigator.brave ? 'Brave' : /Edg\//.test(ua) ? 'Edge' : 'Chrome';
-document.querySelectorAll('.unsupported').forEach(p => p.hidden = ok);
-document.querySelectorAll('[data-cta]').forEach(a => a.textContent = 'Add to ' + br);
-
-// Header: hairline once the page scrolls under it. Mobile menu closes after a pick.
+// Header surface gains depth once content has scrolled beneath it. Mobile menu closes after a pick.
 const head = document.getElementById('head'), menu = head.querySelector('.menu');
-const stuck = () => head.classList.toggle('is-stuck', head.getBoundingClientRect().top <= 0 && scrollY > 0);
+const stuck = () => head.classList.toggle('is-stuck', scrollY > 24);
 addEventListener('scroll', stuck, { passive: true }); stuck();
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+
+// Nav marks the last section whose top has passed the upper half of the window.
+const navLinks = [...head.querySelectorAll('.pagenav a')], navSecs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const spy = () => {
+  let cur = -1;
+  navSecs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= innerHeight * 0.45) cur = i; });
+  navLinks.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+};
+addEventListener('scroll', spy, { passive: true }); spy();
 </script>
 <slot name="end" />
 </body>
