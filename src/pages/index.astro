@@ -5,7 +5,6 @@ import HowItWorks from '../components/home/HowItWorks.astro';
 import Features from '../components/home/Features.astro';
 import Pricing from '../components/home/Pricing.astro';
 import Faq from '../components/home/Faq.astro';
-import CtaBand from '../components/home/CtaBand.astro';
 import '../styles/home.css';
 ---
 <Base title="Unbury · Your X bookmarks, found again" description="Unbury syncs your X bookmarks into a fast, searchable library that stays in your browser.">
@@ -14,17 +13,16 @@ import '../styles/home.css';
   <HowItWorks />
   <Pricing />
   <Faq />
-  <CtaBand />
 
   <script is:inline slot="end">
 // Billing toggle.
-const BILL = { month: ['$4', 'per month', 'Planned price · $79 lifetime option'], year: ['$36', 'per year', 'Planned price · $79 lifetime option'] };
+const BILL = { month: ['$4', 'per month'], year: ['$36', 'per year'] };
 const amount = document.getElementById('amt');
 let billFrame = 0;
 document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', x === b));
   b.closest('.seg').dataset.period = b.dataset.bill;
-  const [a, p, n] = BILL[b.dataset.bill];
+  const [a, p] = BILL[b.dataset.bill];
   const from = Number(amount.textContent.slice(1)), to = Number(a.slice(1));
   cancelAnimationFrame(billFrame);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) amount.textContent = a;
@@ -38,18 +36,15 @@ document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click'
     billFrame = requestAnimationFrame(tick);
   }
   document.getElementById('per').textContent = p;
-  document.getElementById('bill-note').textContent = n;
 }));
 
 // A small reversible Triage sample. The real extension also advances one bookmark at a time.
 const triagePosts = [...document.querySelectorAll('[data-demo-post]')];
-const triageProgress = document.getElementById('triage-progress');
 const triageButtons = [...document.querySelectorAll('[data-triage]')];
 let sampleIndex = 0;
 const showSample = index => {
   sampleIndex = index;
   triagePosts.forEach((post, i) => post.hidden = i !== index);
-  triageProgress.textContent = `${index + 1} of ${triagePosts.length} sample bookmarks`;
 };
 triageButtons.forEach(button => button.addEventListener('click', () => {
   const previous = sampleIndex;
@@ -74,7 +69,7 @@ function render() {
   const s = q.value.trim().toLowerCase();
   const hits = DATA.filter(d => !s || (d[0] + ' ' + d[1] + ' ' + d[4]).toLowerCase().includes(s));
   list.innerHTML = hits.length ? hits.map(([n, handle, type, date, post, url], i) => `<li class="row"><span class="avatar" data-h="${i % 6 + 1}" aria-hidden="true">${n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><div class="row-main"><p class="row-who"><b>${hl(n, s)}</b><span>${hl(handle, s)}</span></p><p class="row-text">${hl(post, s)}</p><a class="source-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="View original post by ${esc(n)}">View original post ↗</a></div><div class="row-meta"><time>${date}</time><span class="type">${type}</span></div></li>`).join('')
-    : `<li class="empty"><p class="card-title">No matches for “${esc(q.value.trim())}”</p><p class="mute">Try another word, or an author name.</p></li>`;
+    : `<li class="empty"><p class="card-title">No matches for “${esc(q.value.trim())}”</p></li>`;
   count.textContent = `${hits.length} of ${DATA.length} sample bookmarks match`;
 }
 q.addEventListener('input', render); render();
