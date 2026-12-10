@@ -1,13 +1,13 @@
 <section class="sec" id="features" aria-labelledby="h-find">
   <div class="feature search-feature">
     <div class="feature-copy">
-      <h2 id="h-find">Find anything.</h2>
-      <p>Search post text, authors and links to find the save you had in mind.</p>
+      <h2 id="h-find">Find a saved post.</h2>
+      <p>Search words, authors and links.</p>
     </div>
     <div class="sample">
       <search class="field search">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="Try a topic or author…" value="palette" autocomplete="off">
+        <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="e.g. design engineer" value="palette" autocomplete="off">
       </search>
       <div class="window"><ul class="rows" id="demo-rows" aria-label="Sample results"></ul></div>
       <p class="mute num" id="demo-n" role="status"></p>
@@ -17,26 +17,25 @@
   <div class="pair">
   <div class="feature">
     <div class="feature-copy">
-      <p class="eyebrow">Triage</p>
-      <h3 id="h-triage">Go through your saves, one at a time.</h3>
-      <p>Keep, finish or remove a saved post. Changes here never touch X.</p>
+      <h3 id="h-triage">One bookmark at a time.</h3>
+      <p>Keep, mark done or delete it. X stays untouched.</p>
     </div>
     <div class="sample">
-      <div class="post" id="triage-post"><span class="avatar" data-h="5" aria-hidden="true">HB</span><div class="row-main"><p class="row-who"><b>Hannah Berg</b><span>@hannah_berg</span></p><p class="row-text">The weeknight tomato sauce I keep returning to: six ingredients, one pan, twenty minutes.</p></div></div>
-      <div class="btn-row" id="triage-actions">
+      <p class="sample-progress num" id="triage-progress">1 of 3 sample bookmarks</p>
+      <div class="post" data-demo-post><span class="avatar" data-h="5" aria-hidden="true">HB</span><div class="row-main"><p class="row-who"><b>Hannah Berg</b><span>@hannah_berg</span></p><p class="row-text">The weeknight tomato sauce I keep returning to: six ingredients, one pan, twenty minutes.</p></div></div>
+      <div class="post" data-demo-post hidden><span class="avatar" data-h="6" aria-hidden="true">OH</span><div class="row-main"><p class="row-who"><b>Omar Haddad</b><span>@omar_haddad</span></p><p class="row-text">A train route along the coast, with three small towns worth a stop.</p></div></div>
+      <div class="post" data-demo-post hidden><span class="avatar" data-h="2" aria-hidden="true">JW</span><div class="row-main"><p class="row-who"><b>Jonas Weber</b><span>@jonas_weber</span></p><p class="row-text">A short checklist for interviewing your first design engineer.</p></div></div>
+      <div class="btn-row">
         <button class="btn btn-ghost" type="button" data-triage="Kept">Keep</button>
         <button class="btn btn-ghost" type="button" data-triage="Marked done">Done</button>
         <button class="btn btn-danger-line" type="button" data-triage="Removed from Unbury">Delete from Unbury</button>
       </div>
-      <div class="demo-outcome" id="triage-outcome" hidden><p id="triage-message" role="status"></p><button class="btn btn-ghost btn-sm" type="button" id="triage-reset">Try again</button></div>
     </div>
   </div>
 
   <div class="feature">
     <div class="feature-copy">
-      <p class="eyebrow">Rediscover</p>
-      <h3 id="h-redisc">Old saves come back.</h3>
-      <p>A short list of older saves worth another look.</p>
+      <h3 id="h-redisc">Revisit older saves.</h3>
     </div>
     <div class="sample">
       <div class="old"><span class="avatar" data-h="6" aria-hidden="true">OH</span><div class="row-main"><p class="row-text">A photo guide to repairing a favorite jacket instead of replacing it.</p><time>Saved 3 years ago</time></div></div>
@@ -47,8 +46,8 @@
   </div>
 
   <ul class="also" aria-label="Also included">
-    <li><b>Export any time</b><span>CSV, JSON or Markdown, on Free and Pro.</span></li>
-    <li><b>Fast at 50,000</b><span>The list draws only the rows you can see.</span></li>
+    <li><b>Export any time</b><span>CSV, JSON or Markdown.</span></li>
+    <li><b>Built for large libraries</b><span>Tested with 50,000 sample bookmarks.</span></li>
     <li><b>Works offline</b><span>Search without a connection.</span></li>
   </ul>
 </section>

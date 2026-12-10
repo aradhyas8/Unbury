@@ -135,14 +135,14 @@
     --dur-fast: 140ms;
     --dur-base: 200ms;
     --dur-slow: 320ms;
-    --dur-enter: 800ms;
+    --dur-enter: 450ms;
     --dur-loop: 1400ms;
     --stagger-0: 0ms;
     --stagger-1: 120ms;
     --stagger-2: 160ms;
     --stagger-3: 260ms;
     --stagger-4: 360ms;
-    --rise: 20px;
+    --rise: 12px;
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-press: ease;

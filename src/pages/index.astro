@@ -22,33 +22,29 @@ import '../styles/home.css';
 
   <script is:inline slot="end">
 // Billing toggle.
-const BILL = { month: ['$4', 'per month', 'Billed monthly.'], year: ['$36', 'per year', '$3 a month, billed yearly.'] };
+const BILL = { month: ['$4', 'per month', 'Planned price.'], year: ['$36', 'per year', 'Planned price: $3 a month, billed yearly.'] };
 document.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-bill]').forEach(x => x.setAttribute('aria-pressed', x === b));
   const [a, p, n] = BILL[b.dataset.bill];
   document.getElementById('amt').textContent = a; document.getElementById('per').textContent = p; document.getElementById('bill-note').textContent = n;
 }));
 
-// A small reversible Triage sample. The real extension advances to the next bookmark.
-const triagePost = document.getElementById('triage-post');
-const triageActions = document.getElementById('triage-actions');
-const triageOutcome = document.getElementById('triage-outcome');
+// A small reversible Triage sample. The real extension also advances one bookmark at a time.
+const triagePosts = [...document.querySelectorAll('[data-demo-post]')];
+const triageProgress = document.getElementById('triage-progress');
 const triageButtons = [...document.querySelectorAll('[data-triage]')];
-const restoreSample = () => {
-  triagePost.hidden = false;
-  triageActions.hidden = false;
-  triageOutcome.hidden = true;
+let sampleIndex = 0;
+const showSample = index => {
+  sampleIndex = index;
+  triagePosts.forEach((post, i) => post.hidden = i !== index);
+  triageProgress.textContent = `${index + 1} of ${triagePosts.length} sample bookmarks`;
 };
-document.getElementById('triage-reset').addEventListener('click', restoreSample);
 triageButtons.forEach(button => button.addEventListener('click', () => {
-  triagePost.hidden = true;
-  triageActions.hidden = true;
-  document.getElementById('triage-message').textContent = `${button.dataset.triage}.`;
-  triageOutcome.hidden = false;
+  const previous = sampleIndex;
+  showSample((sampleIndex + 1) % triagePosts.length);
   unbury.toast(button.dataset.triage, { undo() {
-    restoreSample();
+    showSample(previous);
     button.focus();
-    unbury.toast('Restored');
   } });
 }));
 
