@@ -2,9 +2,7 @@
  * Sections are separated by space and type, not rules. */
 @layer pages {
   html { scroll-behavior: smooth; overflow-x: clip; }
-  body { font-size: var(--fs-17); overflow-x: clip;
-    background: radial-gradient(60rem 26rem at 50% 34rem, var(--glow-1), transparent 70%) no-repeat,
-      radial-gradient(40rem 20rem at 50% -6rem, var(--glow-2), transparent 70%) no-repeat, var(--surface-ground); }
+  body { font-size: var(--fs-17); overflow-x: clip; background: var(--surface-ground); }
   /* strata: horizontal rules only, fading out below the hero */
   body::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--space-20) * 9); pointer-events: none;
     background-image: repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px var(--space-6));
@@ -42,17 +40,23 @@
   .menu-list { position: absolute; inset-inline-end: 0; top: calc(100% + var(--space-2)); display: grid; min-width: calc(var(--space-20) * 2.5); padding: var(--space-2); border: 1px solid var(--border-1); border-radius: var(--radius-card); background: var(--surface-ground); box-shadow: var(--shadow-dialog); }
   .menu-list a { display: flex; align-items: center; min-height: var(--btn-h); padding-inline: var(--space-3); border-radius: var(--radius-sm); color: var(--text-1); text-decoration: none; }
   .menu-list a:not(.btn):hover { background: var(--surface-1); }
-  .menu-list .menu-cta { display: none; margin-top: var(--space-2); color: var(--text-on-inverse); }
+  .menu-list .menu-cta { display: none; margin-top: var(--space-2); color: var(--button-accent-text); }
 
   /* hero: one centered promise and action */
-  .hero { display: grid; align-content: center; justify-items: center; gap: var(--space-6); padding-block: var(--space-20) var(--space-8); text-align: center; }
-  .hero h1 { max-width: 20ch; font-size: clamp(3.25rem, 6vw, 5.5rem); font-weight: 650; line-height: 1.02; letter-spacing: -0.04em; }
-  .hero-copy { display: grid; justify-items: center; gap: var(--space-6); max-width: 38rem; }
+  .hero { display: grid; align-content: center; justify-items: center; gap: var(--space-5); padding-block: 66px var(--space-8); text-align: center; }
+  .hero h1 { max-width: 19ch; font-size: clamp(3.25rem, 5.3vw, 5rem); font-weight: 650; line-height: 1.02; letter-spacing: -0.04em; }
+  .hero-copy { display: grid; justify-items: center; gap: var(--space-5); max-width: 38rem; }
   .lead { color: var(--text-2); font-size: 1.1875rem; line-height: var(--lh-body); letter-spacing: 0; }
   .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
   .hero .cta-row .btn { min-height: calc(var(--space-12) + var(--space-1)); padding-inline: var(--space-8); font-size: var(--fs-17); }
   .btn[aria-disabled="true"] { cursor: default; pointer-events: none; }
   .hero-note { color: var(--text-muted); font-size: var(--fs-13); }
+  .sample.hero-preview { width: min(680px, 100%); margin: var(--space-3) auto 0; padding: 14px; background: var(--surface-accent); border: 1px solid var(--border-1); border-radius: var(--radius-window); box-shadow: var(--shadow-float); }
+  .preview-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-inline: var(--space-1); color: var(--text-muted); font-size: var(--fs-13); }
+  .preview-head h2 { color: var(--text-1); font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .hero-preview .row { padding: var(--space-4); }
+  .hero-preview .row-text { color: var(--text-1); font-size: var(--fs-15); line-height: var(--lh-body); }
+  @media (prefers-reduced-motion: no-preference) { .hero-preview { animation: preview-enter 550ms var(--ease-out) both; } @keyframes preview-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } }
 
   /* section rhythm: space and type separate sections, no rules */
   .sec { padding-block: var(--space-16); }
@@ -71,7 +75,7 @@
   /* features: search full width, triage and rediscover side by side */
   .feature { display: grid; gap: var(--space-8); align-content: start; }
   .search-feature .feature-copy { max-width: none; }
-  .pair { display: grid; gap: var(--space-20); margin-top: var(--space-20); }
+  .pair { display: grid; gap: var(--space-20); }
   .pair h3 { font-size: var(--fs-28); line-height: 1.15; letter-spacing: var(--track-head); }
   .feature-copy { display: grid; justify-items: start; gap: var(--space-4); max-width: 30rem; }
   .feature-copy p { color: var(--text-muted); }
