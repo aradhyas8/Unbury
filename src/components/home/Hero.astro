@@ -1,20 +1,65 @@
 <section class="hero" id="top" aria-labelledby="h-hero">
-  <h1 id="h-hero" class="enter" style="--st:var(--stagger-1)">You saved it. <em class="it">Unbury it.</em></h1>
-  <div class="hero-copy enter" style="--st:var(--stagger-2)">
-    <p class="lead">Your X bookmarks, searchable in one place.</p>
-    <div class="cta-row">
-      <span class="btn btn-primary" aria-disabled="true">Coming soon</span>
+  <div class="hero-copy">
+    <p class="hero-status enter" style="--st:var(--stagger-0)">
+      <span class="badge badge-muted">Coming soon</span>
+      <span class="hero-platform">Chrome, Edge and Brave</span>
+    </p>
+    <h1 id="h-hero" class="enter" style="--st:var(--stagger-1)"><span class="line">You saved it.</span> <em class="it">Unbury it.</em></h1>
+    <p class="lead enter" style="--st:var(--stagger-2)">Unbury is a browser extension that turns your X bookmarks into a private, searchable library, stored right in your browser.</p>
+    <div class="cta-row enter" style="--st:var(--stagger-3)">
+      <a class="btn btn-primary" href="#demo">Try the live demo</a>
       <a class="btn btn-line" href="#how">See how it works</a>
     </div>
-    <p class="hero-note">For Chrome, Edge and Brave.</p>
+    <ul class="hero-proof enter" style="--st:var(--stagger-4)" aria-label="What Unbury gives you">
+      <li>Search by word, author or phrase</li>
+      <li>Triage without changing X</li>
+      <li>Stored in this browser</li>
+      <li>Sync and export on Free</li>
+    </ul>
   </div>
-</section>
-<section class="hero-preview sample" aria-labelledby="h-find">
-  <div class="preview-head"><h2 id="h-find">Find that post again.</h2><span>Search by a word you remember or by author.</span></div>
-  <search class="field search">
-    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-    <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="Try a recipe, place or author" value="recipes" autocomplete="off">
-  </search>
-  <div class="window"><ul class="rows" id="demo-rows" aria-label="Sample results"></ul></div>
-  <p class="mute num" id="demo-n" role="status"></p>
+
+  <div class="app-frame enter" id="demo" style="--st:var(--stagger-3)" role="region" aria-label="Interactive sample of the Unbury library">
+    <aside class="app-side" aria-label="Sample library navigation">
+      <div class="app-brand"><span class="app-mark" aria-hidden="true"></span>unbury.</div>
+      <nav class="app-nav" aria-label="Sample views">
+        <span class="app-nav-item is-current">Library <b>4</b></span>
+        <span class="app-nav-item">Triage</span>
+        <span class="app-nav-item">Rediscover</span>
+        <span class="app-nav-item">Links &amp; tools</span>
+      </nav>
+      <p class="app-side-label">Collections</p>
+      <ul class="app-cols">
+        <li><span class="swatch" data-c="1"></span>All bookmarks <b>4</b></li>
+        <li><span class="swatch" data-c="2"></span>Recipes <b>1</b></li>
+        <li><span class="swatch" data-c="3"></span>Travel <b>1</b></li>
+        <li><span class="swatch" data-c="4"></span>Reading <b>2</b></li>
+      </ul>
+      <p class="app-side-foot">Sample data</p>
+    </aside>
+
+    <div class="app-main">
+      <div class="app-search-row">
+        <search class="field search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" aria-label="Search the sample bookmarks" placeholder="Search your library" autocomplete="off">
+          <span class="kbd" aria-hidden="true">/</span>
+        </search>
+      </div>
+      <div class="app-tools">
+        <div class="chips" role="group" aria-label="Filter sample results by type">
+          <button class="chip" type="button" data-type="All" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-type="Thread" aria-pressed="false">Thread</button>
+          <button class="chip" type="button" data-type="Photo" aria-pressed="false">Photo</button>
+          <button class="chip" type="button" data-type="Post" aria-pressed="false">Post</button>
+        </div>
+        <div class="app-hints" aria-label="Sample searches">
+          <button type="button" data-query="recipes">recipes</button>
+          <button type="button" data-query="national park">national park</button>
+          <button type="button" data-query="mystery">mystery</button>
+        </div>
+      </div>
+      <ul class="rows" id="demo-rows" aria-label="Sample results"></ul>
+      <p class="app-footer"><span id="demo-n" role="status"></span><span>Sample data</span></p>
+    </div>
+  </div>
 </section>
